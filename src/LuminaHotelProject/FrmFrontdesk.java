@@ -33,6 +33,8 @@ public class FrmFrontdesk extends javax.swing.JFrame {
             lblDateTime.setText(now.format(formatter));
         });
         timer.start();
+        
+        
     }
     @SuppressWarnings("unchecked")
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
@@ -353,6 +355,11 @@ public class FrmFrontdesk extends javax.swing.JFrame {
         });
 
         btnEnd.setText("End Of Shift Report");
+        btnEnd.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnEndActionPerformed(evt);
+            }
+        });
 
         btnLogout.setForeground(new java.awt.Color(255, 0, 0));
         btnLogout.setText("Log Out");
@@ -429,6 +436,38 @@ public class FrmFrontdesk extends javax.swing.JFrame {
         
         
     }//GEN-LAST:event_btnLogoutActionPerformed
+
+    private void btnEndActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnEndActionPerformed
+        // TODO add your handling code here:private void btnEndActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnEndActionPerformed
+
+    int available = 0, occupied = 0, cleaning = 0;
+
+    for (int i = 1; i <= 20; i++) {
+        if (roomStatuses[i] == null || roomStatuses[i].equals("Available")) {
+            available++;
+        } else if (roomStatuses[i].equals("Occupied")) {
+            occupied++;
+        } else if (roomStatuses[i].equals("Cleaning")) {
+            cleaning++;
+        }
+    }
+
+    String report = "===== END OF SHIFT REPORT =====\n"
+                  + "Receptionist : " + txtloggedas.getText() + "\n"
+                  + "Date         : " + java.time.LocalDate.now() + "\n\n"
+                  + "--- Room Summary ---\n"
+                  + "Available Rooms  : " + available + "\n"
+                  + "Occupied Rooms   : " + occupied + "\n"
+                  + "Cleaning Rooms   : " + cleaning + "\n\n"
+                  + "================================";
+
+    javax.swing.JOptionPane.showMessageDialog(this,
+        report,
+        "End of Shift Report",
+        javax.swing.JOptionPane.INFORMATION_MESSAGE);
+
+//GEN-LAST:event_btnEndActionPerformed
+    }//GEN-LAST:event_btnEndActionPerformed
 
 // Logic Engine: Handles the hotel lifecycle (Available -> Occupied -> Cleaning -> Available)
     public void handleRoomClick(int roomNumber) {

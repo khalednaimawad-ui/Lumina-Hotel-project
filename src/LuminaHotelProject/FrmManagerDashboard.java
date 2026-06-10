@@ -220,7 +220,7 @@ public class FrmManagerDashboard extends javax.swing.JFrame {
 
         lbltitle2.setFont(new java.awt.Font("Arial", 2, 12)); // NOI18N
         lbltitle2.setForeground(new java.awt.Color(242, 242, 242));
-        lbltitle2.setText("Back Office & Inventory Managment");
+        lbltitle2.setText("Back Office & Inventory Management");
 
         lblinas.setForeground(new java.awt.Color(242, 242, 242));
         lblinas.setText("Logged in as :");
@@ -344,8 +344,8 @@ public class FrmManagerDashboard extends javax.swing.JFrame {
     }// </editor-fold>//GEN-END:initComponents
 
     private void btnHomeActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnHomeActionPerformed
-        new FrmFrontdesk("Manager").setVisible(true);
-        this.dispose();
+ new FrmFrontdesk(txtloggedas.getText()).setVisible(true);
+    this.dispose();
     }//GEN-LAST:event_btnHomeActionPerformed
 
     private void btnLogoutActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnLogoutActionPerformed

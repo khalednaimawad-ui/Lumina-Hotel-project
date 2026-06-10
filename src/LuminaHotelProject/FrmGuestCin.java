@@ -7,6 +7,23 @@ public class FrmGuestCin extends javax.swing.JFrame {
 
     public FrmGuestCin(String username) {
         initComponents();
+        
+        cmbRoomnum.removeAllItems();
+
+for (int i = 1; i <= 20; i++) {
+    String status = FrmFrontdesk.roomStatuses[i];
+    if (status == null || status.equals("Available")) {
+        cmbRoomnum.addItem("Room " + i);
+    }
+}
+
+// If no rooms are available, disable the confirm button
+if (cmbRoomnum.getItemCount() == 0) {
+    cmbRoomnum.addItem("No Rooms Available");
+    btnConfirm.setEnabled(false);
+}
+        
+        
         this.loggedInUser = username; // Keep track of who is logged in
         this.setExtendedState(javax.swing.JFrame.MAXIMIZED_BOTH);
         
@@ -113,7 +130,7 @@ public class FrmGuestCin extends javax.swing.JFrame {
 
         jPanel3.setLayout(new java.awt.GridLayout(1, 2));
 
-        jPanel6.setBorder(javax.swing.BorderFactory.createTitledBorder(null, "Guest Informations", javax.swing.border.TitledBorder.DEFAULT_JUSTIFICATION, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Times New Roman", 1, 14))); // NOI18N
+        jPanel6.setBorder(javax.swing.BorderFactory.createTitledBorder(null, "Guest Information", javax.swing.border.TitledBorder.DEFAULT_JUSTIFICATION, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Times New Roman", 1, 14))); // NOI18N
         jPanel6.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
         lblName.setText("Full Name");
@@ -137,7 +154,7 @@ public class FrmGuestCin extends javax.swing.JFrame {
 
         jPanel3.add(jPanel6);
 
-        jPanel5.setBorder(javax.swing.BorderFactory.createTitledBorder(null, "Extra Chargers", javax.swing.border.TitledBorder.DEFAULT_JUSTIFICATION, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Times New Roman", 1, 14))); // NOI18N
+        jPanel5.setBorder(javax.swing.BorderFactory.createTitledBorder(null, "Extra Charges", javax.swing.border.TitledBorder.DEFAULT_JUSTIFICATION, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Times New Roman", 1, 14))); // NOI18N
         jPanel5.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
         chktrip.setText("Petra & Wadi Rum 2 days trip                                   250jd");

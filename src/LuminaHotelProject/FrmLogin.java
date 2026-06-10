@@ -9,6 +9,12 @@ public class FrmLogin extends javax.swing.JFrame {
 
     public FrmLogin() {
         initComponents();
+        java.net.URL imgURL = getClass().getResource("/LuminaHotelProject/images/logo.png");
+if (imgURL != null) {
+    lblLogo.setIcon(new javax.swing.ImageIcon(imgURL));
+} else {
+    lblLogo.setText("LUMINA"); // fallback if image not found
+}
     }
 
     @SuppressWarnings("unchecked")
@@ -29,7 +35,7 @@ public class FrmLogin extends javax.swing.JFrame {
         jPanel2 = new javax.swing.JPanel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
-        setTitle("Log In - Lumina Hote;");
+        setTitle("Log In - Lumina Hotel");
         getContentPane().setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
         lblLogo.setIcon(new javax.swing.ImageIcon("C:\\Users\\khale\\OneDrive\\Pictures\\Screenshots\\Screenshot 2026-05-21 172408.png")); // NOI18N
@@ -153,32 +159,47 @@ public class FrmLogin extends javax.swing.JFrame {
     private void btnLoginActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnLoginActionPerformed
 
 
-// 1. Get the typed text and selected role
-        String username = txtUsername.getText();
-        String password = String.valueOf(txtPassword.getPassword()); 
-        String selectedRole = cmbRole.getSelectedItem().toString();
+ String username = txtUsername.getText();
+    String password = String.valueOf(txtPassword.getPassword());
+    String selectedRole = cmbRole.getSelectedItem().toString();
 
-        // 2. Validate input: Show an error if fields are empty or still have placeholders
-        if (username.trim().isEmpty() || password.trim().isEmpty() || 
-            username.equals("Enter your username") || password.equals("Enter your password")) {
-            
-            javax.swing.JOptionPane.showMessageDialog(this, 
-                "Please enter both your Username and Password.", 
-                "Login Error", 
-                javax.swing.JOptionPane.ERROR_MESSAGE);
-            return; // Stop the code here if validation fails
-        }
+    // 1. Check for empty/placeholder fields
+    if (username.trim().isEmpty() || password.trim().isEmpty() ||
+        username.equals("Enter your username") || password.equals("Enter your password")) {
 
-        // 3. Open the correct dashboard based on the selected role
-        if (selectedRole.equals("Manager")) {
-            new FrmManagerDashboard(username).setVisible(true);
-        } else {
-            new FrmFrontdesk(username).setVisible(true);
-        }
+        javax.swing.JOptionPane.showMessageDialog(this,
+            "Please enter both your Username and Password.",
+            "Login Error",
+            javax.swing.JOptionPane.ERROR_MESSAGE);
+        return;
+    }
 
-        // 4. Close the login window to free up memory
-        this.dispose();  
+    // 2. Credential check
+    boolean validLogin = false;
 
+    if (selectedRole.equals("Manager") && username.equals("jalal") && password.equals("manager123")) {
+        validLogin = true;
+    } else if (selectedRole.equals("Receptionist") && username.equals("khalid") && password.equals("khalid123")) {
+        validLogin = true;
+    }
+
+    // 3. Show error if credentials are wrong
+    if (!validLogin) {
+        javax.swing.JOptionPane.showMessageDialog(this,
+            "Incorrect username or password for the selected role.",
+            "Login Failed",
+            javax.swing.JOptionPane.ERROR_MESSAGE);
+        return;
+    }
+
+    // 4. Open the correct dashboard
+    if (selectedRole.equals("Manager")) {
+        new FrmManagerDashboard(username).setVisible(true);
+    } else {
+        new FrmFrontdesk(username).setVisible(true);
+    }
+
+    this.dispose();
 
     }//GEN-LAST:event_btnLoginActionPerformed
 
